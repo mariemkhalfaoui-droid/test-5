@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BellaBeauty — Boutique Beauté</title>
+  <meta name="description" content="BellaBeauty — mini-boutique de produits de beauté (crèmes, huiles, masques). Projet Mariem Khalfaoui." />
+  <style>
+    /* ======= Reset & base ======= */
+    *,*::before,*::after{box-sizing:border-box}
+    :root{
+      --bg:#fff7fb;
+      --card:#fff;
+      --accent:#f3c6d6; /* rose pastel */
+      --accent-2:#f7a8c0;
+      --text:#222;
+      --muted:#6b6b6b;
+      --shadow: 0 6px 18px rgba(16,16,16,0.08);
+      --radius:14px;
+      --gap:18px;
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* ======= Container ======= */
+    .container{max-width:1150px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:20px;box-shadow:var(--shadow)
+    }
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600}
+    nav a:hover{background:#fff;border:1px solid rgba(0,0,0,0.04);color:var(--text)}
+
+    /* ======= Hero ======= */
+    .hero{
+      margin:18px 0 26px;
+      background-image:linear-gradient(180deg, rgba(255,255,255,0.46), rgba(255,255,255,0.6)), url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=60');
+      background-size:cover;background-position:center;border-radius:18px;padding:48px;color:#40293a;box-shadow:var(--shadow);
+      display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center;
+    }
+    .hero h1{font-size:34px;margin:0 0 10px}
+    .hero p{margin:0 0 16px;color:var(--muted)}
+    .hero .cta{display:flex;gap:10px}
+    .btn{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#fff;padding:12px 18px;border-radius:12px;border:0;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(243,198,214,0.18)
+    }
+    .btn.secondary{
+      background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--text)
+    }
+
+    /* ======= Products ======= */
+    .section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:8px 0 12px}
+    .grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);
+    }
+    .card{
+      background:var(--card);border-radius:14px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
+    }
+    .product-img{height:200px;border-radius:12px;overflow:hidden}
+    .product-meta{display:flex;justify-content:space-between;align-items:center}
+    .price{font-weight:800;color:#b64b73}
+    .card button{margin-top:auto;padding:10px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;font-weight:700;cursor:pointer}
+
+    /* ======= Contact ======= */
+    .contact{
+      margin-top:28px;background:linear-gradient(180deg,rgba(255,255,255,0.8),#fff);padding:20px;border-radius:12px;box-shadow:var(--shadow);
+      display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start;
+    }
+    form{display:flex;flex-direction:column;gap:10px}
+    input, textarea{
+      padding:10px;border-radius:8px;border:1px solid #eee;font-size:15px;font-family:inherit;
+    }
+    textarea{min-height:120px;resize:vertical}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{
+      margin:28px 0 60px;padding:18px 0;border-top:1px solid rgba(0,0,0,0.04);display:flex;justify-content:space-between;align-items:center;color:var(--muted);
+    }
+
+    /* ======= Responsive ======= */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding:28px}
+      .container{padding:18px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .contact{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      nav{display:none}
+      .grid{grid-template-columns:1fr}
+      .logo{width:48px;height:48px;font-size:18px}
+      .hero h1{font-size:26px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="logo">BB</div>
+        <div>
+          <div style="font-weight:800">BellaBeauty</div>
+          <div style="font-size:13px;color:var(--muted)">Boutique Beauté — Mariem Khalfaoui</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#boutique">Boutique</a>
+        <a href="#contact">Contact</a>
+        <a href="#about">À propos</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Soin naturel & éclat — Découvrez BellaBeauty</h1>
+        <p>Mini-boutique dédiée aux crèmes, huiles et masques pour la peau. Produits fictifs créés pour le projet universitaire — design épuré et responsive.</p>
+        <div class="cta">
+          <button class="btn" onclick="document.querySelector('#boutique').scrollIntoView({behavior:'smooth'})">Voir la boutique</button>
+          <button class="btn secondary" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Nous contacter</button>
+        </div>
+      </div>
+      <aside style="text-align:right">
+        <div style="background:rgba(255,255,255,0.7);padding:16px;border-radius:12px;display:inline-block">
+          <strong>Promo de lancement</strong>
+          <p class="small" style="margin:6px 0 0">-10% sur la première commande</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Boutique -->
+    <section id="boutique" aria-labelledby="boutique-title">
+      <div class="section-title">
+        <h2 id="boutique-title">La boutique</h2>
+        <div class="small">Produits présentés sous forme de cartes — prêt pour ajout JS</div>
+      </div>
+
+      <div class="grid" id="products">
+        <!-- Produit 1 -->
+        <article class="card" data-id="p1">
+          <div class="product-img">
+            <img src="images1.png" alt="Crème hydratante Bella">
+          </div>
+          <h3>Crème hydratante Bella</h3>
+          <p class="small">Hydratation quotidienne, convient à tous types de peau.</p>
+          <div class="product-meta">
+            <div class="price">45,00 TND</div>
+            <div class="small">Disponibilité: En stock</div>
+          </div>
+          <button onclick="commander('Crème hydratante Bella','22.00')">Commander</button>
+        </article>
+
+        <!-- Produit 2 -->
+        <article class="card" data-id="p2">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1542831371-d531d36971e6?auto=format&fit=crop&w=800&q=60" alt="Huile éclat Bella">
+          </div>
+          <h3>Huile éclat Bella</h3>
+          <p class="small">Huile légère pour booster l'éclat naturel.</p>
+          <div class="product-meta">
+            <div class="price">30,00 TND</div>
+            <div class="small">Disponibilité: Faible</div>
+          </div>
+          <button onclick="commander('Huile éclat Bella','28.00')">Commander</button>
+        </article>
+
+        <!-- Produit 3 -->
+        <article class="card" data-id="p3">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=60" alt="Masque nourrissant Bella">
+          </div>
+          <h3>Masque nourrissant Bella</h3>
+          <p class="small">Masque hebdomadaire pour une peau régénérée.</p>
+          <div class="product-meta">
+            <div class="price">18,50 TND</div>
+            <div class="small">Disponibilité: En stock</div>
+          </div>
+          <button onclick="commander('Masque nourrissant Bella','18.50')">Commander</button>
+        </article>
+
+        <!-- Produit 4 -->
+        <article class="card" data-id="p4">
+          <div class="product-img">
+            <img src="images.4png.webp" alt="Sérum réparateur Bella">
+          </div>
+          <h3>Sérum réparateur Bella</h3>
+          <p class="small">Concentré anti-oxydant pour réparation nocturne.</p>
+          <div class="product-meta">
+            <div class="price">35,00 TND</div>
+            <div class="small">Disponibilité: En stock</div>
+          </div>
+          <button onclick="commander('Sérum réparateur Bella','35.00')">Commander</button>
+        </article>
+
+        <!-- Produit 5 -->
+        <article class="card" data-id="p5">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1522184216315-e0b6f8ee0fd8?auto=format&fit=crop&w=800&q=60" alt="Gommage doux Bella">
+          </div>
+          <h3>Gommage doux Bella</h3>
+          <p class="small">Gommage enzymatique pour luminosité.</p>
+          <div class="product-meta">
+            <div class="price">15,00 TND</div>
+            <div class="small">Disponibilité: En rupture</div>
+          </div>
+          <button onclick="commander('Gommage doux Bella','15.00')">Commander</button>
+        </article>
+
+        <!-- Produit 6 -->
+        <article class="card" data-id="p6">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=60" alt="Crème de nuit Bella">
+          </div>
+          <h3>Crème de nuit Bella</h3>
+          <p class="small">Riche et régénérante, sommeil réparateur pour la peau.</p>
+          <div class="product-meta">
+            <div class="price">26,00 TND</div>
+            <div class="small">Disponibilité: En stock</div>
+          </div>
+          <button onclick="commander('Crème de nuit Bella','26.00')">Commander</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact & About -->
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Contact / Commande</h2>
+        <p class="small">Remplis le formulaire ci-dessous pour passer une commande fictive ou poser une question. (Ce formulaire n'envoie pas réellement d'email tant que tu n'ajoutes pas de back-end.)</p>
+
+        <form id="contactForm" onsubmit="submitContact(event)">
+          <label>Nom complet <input type="text" id="name" required placeholder="Ton nom"></label>
+          <label>Email <input type="email" id="email" required placeholder="exemple@email.com"></label>
+          <label>Message <textarea id="message" placeholder="Détails de la commande ou question"></textarea></label>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button type="submit" class="btn">Envoyer</button>
+            <div class="small">Ou téléphone: <strong>+216 55 373 475</strong></div>
+          </div>
+        </form>
+      </div>
+
+      <aside style="padding:10px">
+        <h3>À propos du projet</h3>
+        <p class="small">Projet réalisé par <strong>Mariem Khalfaoui</strong> — M1 G2 — Année 2025-2026. Site d'exercice pour apprendre HTML, CSS et préparer l'ajout de JavaScript.</p>
+        <div style="margin-top:12px">
+          <strong>Technologies :</strong>
+          <ul style="margin:6px 0 0 18px;color:var(--muted)">
+            <li>HTML (structure)</li>
+            <li>CSS (design & responsive)</li>
+            <li>JavaScript (interaction minimale)</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <div>© BellaBeauty 2025 — Projet étudiant</div>
+      <div style="font-size:13px;color:var(--muted)">Réalisé par Mariem Khalfaoui — M1 G2</div>
+    </footer>
+  </div>
+
+  <script>
+    // Petit comportement JS : commande fictive + soumission du formulaire
+    function commander(nom, prix){
+      // en pratique ici on pourrait ouvrir un modal ou ajouter au panier
+      alert('Produit ajouté (simulation) : ' + nom + '\\nPrix : ' + prix + ' TND\\nMerci pour votre intérêt !');
+      // Exemple : on pourrait ajouter à un panier localStorage ici
+    }
+
+    function submitContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email){ alert('Merci de remplir au moins le nom et l\'email.'); return; }
+      // Simulation d'envoi
+      alert('Merci ' + name + '! Votre message a été enregistré (simulation).\\nNous vous répondrons bientôt.');
+      // reset form
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
+
